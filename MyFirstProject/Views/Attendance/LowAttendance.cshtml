@@ -1,0 +1,490 @@
+﻿@model MyFirstProject.ViewModels.LowAttendanceViewModel
+
+@{
+    ViewData["Title"] = "Low Attendance Alert";
+}
+
+<div class="container-fluid px-3 px-lg-4 py-4 py-lg-5">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between
+        align-items-center gap-3 mb-4">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="d-flex align-items-center
+                justify-content-center rounded-4
+                bg-danger text-white shadow-sm"
+                 style="width:62px;height:62px;">
+
+                <i class="bi bi-exclamation-triangle fs-2"></i>
+
+            </div>
+
+            <div>
+                <h1 class="h2 fw-bold mb-1">
+                    Low Attendance Alert
+                </h1>
+
+                <p class="text-secondary mb-0">
+                    Monitor students with low attendance
+                </p>
+            </div>
+
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary rounded-3">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Attendance
+
+        </a>
+
+    </div>
+
+    <!-- Filter Card -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+
+                <i class="bi bi-funnel me-2"></i>
+                Attendance Filters
+
+            </h5>
+
+            <form asp-action="LowAttendance" method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Month
+                        </label>
+
+                        <select asp-for="Month"
+                                class="form-select rounded-3">
+
+                            @for (int m = 1; m <= 12; m++)
+                            {
+                                <option value="@m">
+                                    @(new DateTime(2000, m, 1).ToString("MMMM"))
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Year
+                        </label>
+
+                        <select asp-for="Year"
+                                class="form-select rounded-3">
+
+                            @for (int y = DateTime.Today.Year;
+                                  y >= DateTime.Today.Year - 10;
+                                  y--)
+                            {
+                                <option value="@y">@y</option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+                            Course
+                        </label>
+
+                        <select asp-for="CourseId"
+                                asp-items="ViewBag.Courses"
+                                class="form-select rounded-3">
+
+                            <option value="">All Courses</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <button type="submit"
+                                class="btn btn-primary rounded-3 w-100">
+
+                            <i class="bi bi-search me-1"></i>
+                            Apply Filter
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+
+                        <i class="bi bi-people me-1"></i>
+                        Total Students
+
+                    </div>
+
+                    <h2 class="fw-bold text-primary mb-0">
+
+                        @Model.TotalStudents
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+
+                        <i class="bi bi-exclamation-circle me-1"></i>
+                        Low Attendance Students
+
+                    </div>
+
+                    <h2 class="fw-bold text-danger mb-0">
+
+                        @Model.LowAttendanceCount
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+
+                        <i class="bi bi-percent me-1"></i>
+                        Minimum Required
+
+                    </div>
+
+                    <h2 class="fw-bold text-warning mb-0">
+
+                        @Model.MinimumAttendance.ToString("0")%
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Warning Message -->
+    @if (Model.LowAttendanceCount > 0)
+    {
+        <div class="alert alert-warning rounded-3
+            shadow-sm border-0 mb-4">
+
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+            <strong>Attendance Warning:</strong>
+
+            @Model.LowAttendanceCount student(s) have attendance
+            below @Model.MinimumAttendance.ToString("0")%.
+
+        </div>
+    }
+
+    <!-- Low Attendance Table -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <div class="card-header bg-white border-0 p-4">
+
+            <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3">
+
+                <div>
+
+                    <h5 class="fw-bold mb-1">
+
+                        <i class="bi bi-person-exclamation me-2 text-danger"></i>
+                        Low Attendance Students
+
+                    </h5>
+
+                    <span class="text-secondary">
+
+                        @(new DateTime(Model.Year, Model.Month, 1)
+                            .ToString("MMMM yyyy"))
+
+                    </span>
+
+                </div>
+
+                
+                <div class="d-flex flex-wrap align-items-center gap-2">
+
+                    <a asp-controller="Attendance"
+                       asp-action="ExportLowAttendanceToExcel"
+                       asp-route-month="@Model.Month"
+                       asp-route-year="@Model.Year"
+                       asp-route-courseId="@Model.CourseId"
+                       class="btn btn-success rounded-3">
+
+                        <i class="bi bi-file-earmark-excel me-1"></i>
+                        Export Excel
+
+                    </a>
+
+                    <a asp-controller="Attendance"
+                       asp-action="ExportLowAttendanceToPdf"
+                       asp-route-month="@Model.Month"
+                       asp-route-year="@Model.Year"
+                       asp-route-courseId="@Model.CourseId"
+                       class="btn btn-danger rounded-3">
+
+                        <i class="bi bi-file-earmark-pdf me-1"></i>
+                        Export PDF
+
+                    </a>
+
+
+                    <span class="badge bg-danger rounded-pill px-3 py-2">
+
+                        @Model.LowAttendanceCount Student(s)
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="ps-4">S.No.</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Total Marked</th>
+                        <th>Attendance %</th>
+                        <th>Shortage</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Students.Count == 0)
+                    {
+                        <tr>
+
+                            <td colspan="10"
+                                class="text-center py-5">
+
+                                <i class="bi bi-info-circle
+                                text-secondary display-5"></i>
+
+                                <h5 class="fw-bold mt-3">
+                                    No Low Attendance Students Found
+                                </h5>
+
+                                <p class="text-secondary mb-0">
+
+                                    No students with marked attendance
+                                    are below the required percentage
+                                    for the selected filters.
+
+                                </p>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @for (int i = 0;
+                          i < Model.Students.Count;
+                          i++)
+                    {
+                        var student = Model.Students[i];
+
+                        <tr>
+
+                            <td class="ps-4">
+                                @(i + 1)
+                            </td>
+
+                            <td class="fw-semibold">
+
+                                @student.StudentName
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-light text-dark border">
+
+                                    @student.CourseName
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success-subtle text-success">
+
+                                    @student.TotalPresent
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-danger-subtle text-danger">
+
+                                    @student.TotalAbsent
+
+                                </span>
+
+                            </td>
+
+                            <td class="fw-semibold">
+
+                                @student.TotalMarked
+
+                            </td>
+
+                            <td style="min-width:150px;">
+
+                                <div class="fw-bold text-danger mb-1">
+
+                                    @student.AttendancePercentage.ToString("0.00")%
+
+                                </div>
+
+                                <div class="progress"
+                                     style="height:7px;">
+
+                                    <div class="progress-bar bg-danger"
+                                         role="progressbar"
+                                         style="width:@(student.AttendancePercentage.ToString(
+                                                                                     System.Globalization.CultureInfo.InvariantCulture))%;"
+                     aria-valuenow="@student.AttendancePercentage"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+
+            </div>
+
+        </td>
+
+        <td class="fw-semibold text-danger">
+
+            @student.AttendanceShortage.ToString("0.00") pp
+
+        </td>
+
+        <td>
+
+            <span class="badge bg-danger-subtle text-danger">
+
+                <i class="bi bi-exclamation-circle me-1"></i>
+                Low Attendance
+
+            </span>
+
+        </td>
+
+        <td>
+
+            <a asp-controller="Attendance"
+               asp-action="StudentHistory"
+               asp-route-id="@student.StudentId"
+               asp-route-month="@Model.Month"
+               asp-route-year="@Model.Year"
+               class="btn btn-sm btn-outline-primary rounded-3">
+
+                <i class="bi bi-eye me-1"></i>
+                View History
+
+            </a>
+
+        </td>
+
+    </tr>
+}
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Table Footer -->
+<div class="card-footer bg-white border-0 p-4">
+
+    <small class="text-secondary">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        Only students with marked attendance below
+        @Model.MinimumAttendance.ToString("0")%
+        are displayed. Shortage is measured in
+        percentage points (pp).
+
+    </small>
+
+</div>
+
+</div>
+
+</div>

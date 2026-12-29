@@ -1,0 +1,319 @@
+﻿@model MyFirstProject.Models.Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <div class="course-page-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <div>
+                    <h1 class="course-page-title">Edit Course</h1>
+                    <p class="text-secondary mb-0">
+                        Update the details of your existing course.
+                    </p>
+                </div>
+            </div>
+
+            <!-- COURSE INFORMATION CARD -->
+            <div class="card course-form-card">
+
+                <div class="card-header course-form-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="course-header-icon">
+                            <i class="bi bi-journal-bookmark"></i>
+                        </div>
+
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">
+                                Course Information
+                            </h2>
+                            <p class="mb-0 small course-header-subtitle">
+                                Review and update the course details below.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <form asp-controller="Course"
+                          asp-action="Edit"
+                          asp-route-id="@Model.Id"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Show summary only when validation errors exist -->
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger rounded-3 mb-4"
+                                 role="alert">
+                                <div class="fw-semibold mb-1">
+                                    <i class="bi bi-exclamation-circle me-2"></i>
+                                    Please correct the following errors:
+                                </div>
+
+                                <div asp-validation-summary="All"></div>
+                            </div>
+                        }
+
+                        <!-- COURSE NAME -->
+                        <div class="mb-4">
+                            <label asp-for="CourseName"
+                                   class="form-label fw-semibold">
+                                Course Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group course-input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-book"></i>
+                                </span>
+
+                                <input asp-for="CourseName"
+                                       class="form-control form-control-lg"
+                                       placeholder="Example: ASP.NET Core"
+                                       maxlength="100"
+                                       autocomplete="off" />
+                            </div>
+
+                            <span asp-validation-for="CourseName"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Enter a clear and descriptive course name.
+                            </div>
+                        </div>
+
+                        <!-- COURSE DURATION -->
+                        <div class="mb-4">
+                            <label asp-for="Duration"
+                                   class="form-label fw-semibold">
+                                Course Duration
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group course-input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-clock-history"></i>
+                                </span>
+
+                                <input asp-for="Duration"
+                                       class="form-control form-control-lg"
+                                       placeholder="Example: 3 Months"
+                                       maxlength="50" />
+                            </div>
+
+                            <span asp-validation-for="Duration"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Example: 3 Months, 6 Months or 1 Year.
+                            </div>
+                        </div>
+
+                        <!-- COURSE FEES -->
+                        <div class="mb-4">
+                            <label asp-for="Fees"
+                                   class="form-label fw-semibold">
+                                Course Fees
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group course-input-group">
+                                <span class="input-group-text rupee-prefix">
+                                    ₹
+                                </span>
+
+                                <input asp-for="Fees"
+                                       type="number"
+                                       class="form-control form-control-lg"
+                                       min="0"
+                                       max="10000000"
+                                       step="0.01"
+                                       placeholder="Example: 5000.00" />
+                            </div>
+
+                            <span asp-validation-for="Fees"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Enter the course fee in Indian Rupees.
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <hr class="my-4" />
+
+                        <div class="d-flex flex-wrap justify-content-between
+                            align-items-center gap-3">
+
+                            <a asp-controller="Course"
+                               asp-action="Index"
+                               class="btn btn-light border course-action-btn">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary course-action-btn">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Update Course
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- INFORMATION NOTE -->
+            <div class="course-information-note mt-3">
+                <i class="bi bi-info-circle"></i>
+                <span>
+                    Review all changes before selecting Update Course.
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .course-page-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+        color: white;
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        box-shadow: 0 7px 18px rgba(37, 99, 235, .2);
+        font-size: 26px;
+    }
+
+    .course-page-title {
+        margin-bottom: 5px;
+        color: #1e293b;
+        font-size: clamp(1.65rem, 3vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -.5px;
+    }
+
+    .course-form-card {
+        overflow: hidden;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+    }
+
+    .course-form-header {
+        padding: 25px 30px;
+        color: white;
+        border: 0;
+        background: linear-gradient(120deg, #2563eb, #4f46e5);
+    }
+
+    .course-header-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        color: white;
+        background: rgba(255, 255, 255, .2);
+        font-size: 24px;
+    }
+
+    .course-header-subtitle {
+        color: rgba(255, 255, 255, .8);
+    }
+
+    .course-form-card .form-label {
+        margin-bottom: 9px;
+        color: #334155;
+        font-size: .92rem;
+        font-weight: 650;
+    }
+
+    .course-input-group .input-group-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 52px;
+        color: #64748b;
+        border-color: #dbe3ee;
+        background: #f8fafc;
+        font-size: 18px;
+    }
+
+        .course-input-group .input-group-text:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+    .course-input-group .form-control {
+        min-width: 0;
+        border-color: #dbe3ee;
+        border-radius: 0 10px 10px 0;
+    }
+
+        .course-input-group .form-control:focus {
+            position: relative;
+            z-index: 2;
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .12);
+        }
+
+    .course-input-group .rupee-prefix {
+        font-weight: 700;
+    }
+
+    .course-action-btn {
+        min-height: 46px;
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .course-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 0 4px;
+        color: #64748b;
+        font-size: .83rem;
+    }
+
+        .course-information-note i {
+            margin-top: 2px;
+            color: #2563eb;
+        }
+
+    @@media (max-width: 575.98px) {
+        .course-form-header {
+            padding: 20px;
+        }
+
+        .course-form-card .card-body {
+            padding: 24px !important;
+        }
+
+        .course-action-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+        }
+    }
+</style>

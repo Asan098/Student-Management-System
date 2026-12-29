@@ -1,0 +1,195 @@
+﻿@model MyFirstProject.Models.Attendance
+
+@{
+    ViewData["Title"] = "Mark Attendance";
+
+    var attendanceDate =
+        Model != null && Model.AttendanceDate != default
+            ? Model.AttendanceDate.ToString("yyyy-MM-dd")
+            : DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+
+            <!-- Page Header -->
+            <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-primary text-white
+                        d-flex align-items-center justify-content-center"
+                         style="width: 58px; height: 58px;">
+                        <i class="bi bi-calendar2-check fs-2"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="h2 fw-bold mb-1">
+                            Mark Attendance
+                        </h1>
+                        <p class="text-secondary mb-0">
+                            Record and manage student attendance
+                        </p>
+                    </div>
+                </div>
+
+                <a asp-controller="Attendance"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to List
+                </a>
+            </div>
+
+            <!-- Attendance Form Card -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+                <div class="card-header bg-white border-bottom px-4 py-3">
+                    <h2 class="h5 fw-semibold mb-1">
+                        <i class="bi bi-person-check text-primary me-2"></i>
+                        Attendance Details
+                    </h2>
+
+                    <small class="text-secondary">
+                        Fill in the information below to mark attendance.
+                    </small>
+                </div>
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <form asp-controller="Attendance"
+                          asp-action="Create"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger"
+                             role="alert"></div>
+
+                        <!-- Student Selection -->
+                        <div class="mb-4">
+                            <label asp-for="StudentId"
+                                   class="form-label fw-semibold">
+                                Select Student
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <select asp-for="StudentId"
+                                    asp-items="ViewBag.Students"
+                                    class="form-select form-select-lg">
+                                <option value="">
+                                    -- Choose a Student --
+                                </option>
+                            </select>
+
+                            <span asp-validation-for="StudentId"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Select a student from the registered student list.
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <!-- Attendance Date -->
+                            <div class="col-12 col-md-6">
+                                <label asp-for="AttendanceDate"
+                                       class="form-label fw-semibold">
+                                    Attendance Date
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="AttendanceDate"
+                                       type="date"
+                                       value="@attendanceDate"
+                                       class="form-control form-control-lg" />
+
+                                <span asp-validation-for="AttendanceDate"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-12 col-md-6">
+                                <label asp-for="Status"
+                                       class="form-label fw-semibold">
+                                    Attendance Status
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <select asp-for="Status"
+                                        class="form-select form-select-lg">
+                                    <option value="Present">
+                                        Present
+                                    </option>
+                                    <option value="Absent">
+                                        Absent
+                                    </option>
+                                </select>
+
+                                <span asp-validation-for="Status"
+                                      class="text-danger small"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Remarks -->
+                        <div class="mt-4 mb-4">
+                            <label asp-for="Remarks"
+                                   class="form-label fw-semibold">
+                                Remarks
+                                <span class="text-secondary fw-normal">
+                                    (Optional)
+                                </span>
+                            </label>
+
+                            <textarea asp-for="Remarks"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="250"
+                                      placeholder="Add any notes about the student's attendance..."></textarea>
+
+                            <div class="form-text">
+                                Maximum 250 characters.
+                            </div>
+
+                            <span asp-validation-for="Remarks"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- Form Buttons -->
+                        <div class="d-flex flex-wrap gap-2
+                            justify-content-between align-items-center">
+
+                            <a asp-controller="Attendance"
+                               asp-action="Index"
+                               class="btn btn-light border px-4 py-2">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Save Attendance
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Information Note -->
+            <div class="d-flex align-items-start gap-2
+                text-secondary small mt-3 px-1">
+                <i class="bi bi-info-circle mt-1"></i>
+                <span>
+                    Duplicate attendance for the same student and date
+                    is not allowed.
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>

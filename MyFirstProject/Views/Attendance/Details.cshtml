@@ -1,0 +1,144 @@
+﻿@model MyFirstProject.Models.Attendance
+
+@{
+    ViewData["Title"] = "Attendance Details";
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-eye text-primary me-2"></i>
+                Attendance Details
+            </h2>
+            <p class="text-muted mb-0">
+                View complete attendance information
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary rounded-3">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Attendance
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 mx-auto"
+         style="max-width: 750px;">
+
+        <div class="card-header bg-primary text-white p-3 rounded-top-4">
+            <h5 class="mb-0">
+                <i class="bi bi-calendar-check me-2"></i>
+                Attendance Information
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-semibold">
+                        Attendance ID
+                    </label>
+                    <h6 class="fw-bold mt-1">
+                        #@Model.Id
+                    </h6>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-semibold">
+                        Student ID
+                    </label>
+                    <h6 class="fw-bold mt-1">
+                        @Model.StudentId
+                    </h6>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="text-muted small fw-semibold">
+                        Student Name
+                    </label>
+                    <h6 class="fw-bold mt-1">
+                        @(Model.Student?.Name ?? "N/A")
+                    </h6>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-semibold">
+                        Attendance Date
+                    </label>
+                    <h6 class="fw-bold mt-1">
+                        @Model.AttendanceDate.ToString("dd MMM yyyy")
+                    </h6>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-semibold">
+                        Day
+                    </label>
+                    <h6 class="fw-bold mt-1">
+                        @Model.AttendanceDate.ToString("dddd")
+                    </h6>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="text-muted small fw-semibold">
+                        Attendance Status
+                    </label>
+
+                    <div class="mt-2">
+                        @if (Model.Status == "Present")
+                        {
+                            <span class="badge bg-success rounded-pill px-3 py-2">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Present
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger rounded-pill px-3 py-2">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Absent
+                            </span>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="text-muted small fw-semibold">
+                        Remarks
+                    </label>
+
+                    <div class="bg-light rounded-3 p-3 mt-2">
+                        @(string.IsNullOrWhiteSpace(Model.Remarks)
+                            ? "No remarks added."
+                            : Model.Remarks)
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a asp-action="Index"
+                   class="btn btn-light border rounded-3 px-4">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back
+                </a>
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary rounded-3 px-4">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Edit Attendance
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>

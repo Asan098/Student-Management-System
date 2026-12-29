@@ -1,0 +1,720 @@
+﻿@model MyFirstProject.ViewModels.FeeManagementViewModel
+
+@{
+    ViewData["Title"] = "Student Fee Management";
+}
+
+<div class="container-fluid px-3 px-lg-4 py-4 py-lg-5">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap justify-content-between
+        align-items-center gap-3 mb-4">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="d-flex align-items-center
+                justify-content-center rounded-4
+                bg-primary text-white shadow-sm"
+                 style="width:62px; height:62px;">
+
+                <i class="bi bi-wallet2 fs-2"></i>
+
+            </div>
+
+            <div>
+                <h1 class="h2 fw-bold mb-1">
+                    Student Fee Management
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Manage student fees, payments and balances
+                </p>
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            <!-- PENDING FEES REPORT BUTTON -->
+            <a asp-controller="Fee"
+               asp-action="PendingFees"
+               class="btn btn-danger rounded-3">
+
+                <i class="bi bi-clipboard-data me-1"></i>
+                Pending Fees Report
+
+            </a>
+
+            <!-- BACK TO DASHBOARD BUTTON -->
+            <a asp-controller="Student"
+               asp-action="Dashboard"
+               class="btn btn-outline-secondary rounded-3">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-warning alert-dismissible
+            fade show rounded-3 shadow-sm mb-4"
+             role="alert">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+
+                <div>
+                    <strong>Payment Not Allowed</strong>
+
+                    <div>@errorMessage</div>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+
+        </div>
+    }
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL STUDENTS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card fee-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+                            <div class="fee-label">
+                                Total Students
+                            </div>
+
+                            <div class="fee-number text-primary">
+                                @Model.TotalStudents
+                            </div>
+                        </div>
+
+                        <div class="fee-icon bg-primary
+                            bg-opacity-10 text-primary">
+
+                            <i class="bi bi-people-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL FEES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card fee-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+                            <div class="fee-label">
+                                Total Agreed Fees
+                            </div>
+
+                            <div class="fee-number"
+                                 style="color:#7c3aed;">
+
+                                ₹@Model.TotalFees.ToString("N2")
+
+                            </div>
+                        </div>
+
+                        <div class="fee-icon"
+                             style="background:#f3e8ff;
+                            color:#7c3aed;">
+
+                            <i class="bi bi-cash-stack"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COLLECTED FEES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card fee-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+                            <div class="fee-label">
+                                Collected Fees
+                            </div>
+
+                            <div class="fee-number text-success">
+
+                                ₹@Model.CollectedFees.ToString("N2")
+
+                            </div>
+                        </div>
+
+                        <div class="fee-icon bg-success
+                            bg-opacity-10 text-success">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PENDING FEES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <div class="card fee-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                        align-items-center">
+
+                        <div>
+                            <div class="fee-label">
+                                Known Pending Fees
+                            </div>
+
+                            <div class="fee-number text-danger">
+
+                                ₹@Model.PendingFees.ToString("N2")
+
+                            </div>
+                        </div>
+
+                        <div class="fee-icon bg-danger
+                            bg-opacity-10 text-danger">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PAYMENT STATUS SUMMARY -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-4">
+
+            <div class="card fee-card h-100">
+                <div class="card-body d-flex
+                    align-items-center gap-3">
+
+                    <div class="fee-icon bg-success
+                        bg-opacity-10 text-success">
+
+                        <i class="bi bi-person-check-fill"></i>
+
+                    </div>
+
+                    <div>
+                        <div class="fee-label">
+                            Fully Paid Students
+                        </div>
+
+                        <div class="fs-3 fw-bold text-success">
+                            @Model.FullyPaidStudents
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="card fee-card h-100">
+                <div class="card-body d-flex
+                    align-items-center gap-3">
+
+                    <div class="fee-icon bg-danger
+                        bg-opacity-10 text-danger">
+
+                        <i class="bi bi-person-exclamation"></i>
+
+                    </div>
+
+                    <div>
+                        <div class="fee-label">
+                            Pending Fee Students
+                        </div>
+
+                        <div class="fs-3 fw-bold text-danger">
+                            @Model.PendingFeeStudents
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="card fee-card h-100">
+                <div class="card-body d-flex
+                    align-items-center gap-3">
+
+                    <div class="fee-icon bg-warning
+                        bg-opacity-10 text-warning">
+
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    </div>
+
+                    <div>
+                        <div class="fee-label">
+                            Fees Not Set
+                        </div>
+
+                        <div class="fs-3 fw-bold text-warning">
+                            @Model.FeesNotSetStudents
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COLLECTION PROGRESS -->
+    <div class="card fee-card mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                align-items-center mb-3">
+
+                <h6 class="fw-bold mb-0">
+                    <i class="bi bi-graph-up-arrow
+                    text-success me-2"></i>
+
+                    Fee Collection Progress
+                </h6>
+
+                <span class="fw-bold text-success">
+
+                    @Model.CollectionPercentage.ToString("0.##")%
+
+                </span>
+
+            </div>
+
+            <div class="progress rounded-pill"
+                 style="height:12px;">
+
+                <div class="progress-bar bg-success rounded-pill"
+                     role="progressbar"
+                     style="width:@(Math.Clamp(Model.CollectionPercentage, 0m, 100m).ToString(System.Globalization.CultureInfo.InvariantCulture))%;"
+                     aria-valuenow="@Math.Clamp(Model.CollectionPercentage, 0m, 100m)"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+
+            </div>
+
+            <small class="text-muted d-block mt-2">
+                Based on configured agreed fees only.
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- FEES NOT SET WARNING -->
+    @if (Model.FeesNotSetStudents > 0)
+    {
+        <div class="alert alert-warning rounded-3
+            d-flex align-items-center gap-3 mb-4">
+
+            <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+
+            <div>
+
+                <strong>
+                    Fee Configuration Required
+                </strong>
+
+                <div>
+                    Agreed fees have not been set for
+                    @Model.FeesNotSetStudents student(s).
+                    Their unknown balances are excluded
+                    from the pending fee total.
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    <!-- STUDENT FEE TABLE -->
+    <div class="card fee-card">
+
+        <div class="card-header bg-transparent border-0 p-4">
+
+            <h5 class="fw-bold mb-1">
+
+                <i class="bi bi-list-ul text-primary me-2"></i>
+                Student Fee Records
+
+            </h5>
+
+            <small class="text-muted">
+                View student-wise fee and payment details
+            </small>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="ps-4">S.No.</th>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Agreed Fees</th>
+                        <th>Paid Fees</th>
+                        <th>Pending Fees</th>
+                        <th>Payment Status</th>
+                        <th class="text-center pe-4">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Students.Count == 0)
+                    {
+                        <tr>
+
+                            <td colspan="9"
+                                class="text-center text-muted py-5">
+
+                                <i class="bi bi-inbox fs-1
+                                d-block mb-2"></i>
+
+                                No student records found.
+
+                            </td>
+
+                        </tr>
+                    }
+                    else
+                    {
+                        int serialNumber = 1;
+
+                        foreach (var student in Model.Students)
+                        {
+                            <tr>
+
+                                <td class="ps-4">
+                                    @(serialNumber++)
+                                </td>
+
+                                <td>
+                                    #@student.StudentId
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @student.StudentName
+                                </td>
+
+                                <td>
+                                    @student.CourseName
+                                </td>
+
+                                <td class="fw-semibold">
+
+                                    @if (student.AgreedFees.HasValue)
+                                    {
+                                        <span>
+                                            ₹@student.AgreedFees.Value.ToString("N2")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            Not Set
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td class="text-success fw-semibold">
+
+                                    ₹@student.PaidFees.ToString("N2")
+
+                                </td>
+
+                                <td class="text-danger fw-semibold">
+
+                                    @if (student.PendingFees.HasValue)
+                                    {
+                                        <span>
+                                            ₹@student.PendingFees.Value.ToString("N2")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            —
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    @if (!student.AgreedFees.HasValue)
+                                    {
+                                        <span class="badge rounded-pill
+                                            bg-warning
+                                            text-dark">
+
+                                            Fees Not Set
+
+                                        </span>
+                                    }
+                                    else if (student.PaidFees >
+                                             student.AgreedFees.Value)
+                                    {
+                                        <span class="badge rounded-pill
+                                            bg-danger">
+
+                                            Overpaid
+
+                                        </span>
+                                    }
+                                    else if (student.PaymentStatus ==
+                                             "Fully Paid")
+                                    {
+                                        <span class="badge rounded-pill
+                                            bg-success">
+
+                                            Fully Paid
+
+                                        </span>
+                                    }
+                                    else if (student.PaymentStatus ==
+                                             "Partially Paid")
+                                    {
+                                        <span class="badge rounded-pill
+                                            bg-info text-dark">
+
+                                            Partially Paid
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill
+                                            bg-danger">
+
+                                            Unpaid
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td class="text-center pe-4">
+
+                                    <div class="d-flex flex-wrap
+                                        justify-content-center
+                                        gap-2">
+
+                                        
+                                        <a asp-controller="Fee"
+                                           asp-action="SetFees"
+                                           asp-route-id="@student.StudentId"
+                                           class="btn btn-sm
+                                            btn-outline-primary
+                                            rounded-3">
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+
+                                            Set Fees
+
+                                        </a>
+
+
+                                        
+                                        <!-- COLLECT FEES BUTTON -->
+                                        @if (student.AgreedFees.HasValue &&
+                                             student.PendingFees.HasValue &&
+                                             student.PendingFees.Value > 0)
+                                        {
+                                            <a asp-controller="Fee"
+                                               asp-action="CollectFees"
+                                               asp-route-id="@student.StudentId"
+                                               class="btn btn-sm btn-success rounded-3">
+
+                                                <i class="bi bi-cash-coin me-1"></i>
+                                                Collect Fees
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-success rounded-3"
+                                                    disabled>
+
+                                                <i class="bi bi-cash-coin me-1"></i>
+                                                Collect Fees
+
+                                            </button>
+                                        }
+
+
+                                        <a asp-controller="Fee"
+                                           asp-action="PaymentHistory"
+                                           asp-route-id="@student.StudentId"
+                                           class="btn btn-sm btn-outline-info rounded-3">
+
+                                            <i class="bi bi-clock-history me-1"></i>
+                                            History
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="card-footer bg-transparent border-0 p-3">
+
+            <small class="text-muted">
+
+                Total Records: @Model.Students.Count
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .fee-card {
+        border: 1px solid rgba(128, 128, 128, 0.15);
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .fee-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+    .fee-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        margin-bottom: 7px;
+    }
+
+    .fee-number {
+        font-size: clamp(18px, 1.6vw, 27px);
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .fee-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .fee-card .table th {
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .fee-card .table td {
+        font-size: 14px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        white-space: nowrap;
+    }
+
+    .fee-card .badge {
+        font-size: 11px;
+        padding: 8px 11px;
+    }
+</style>

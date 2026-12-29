@@ -1,0 +1,739 @@
+﻿@model MyFirstProject.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<style>
+    /* MAIN WRAPPER */
+
+    .login-wrapper {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        box-sizing: border-box;
+        background: #f3f6fc;
+        overflow: hidden;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 1350px;
+        height: 100%;
+        max-height: 760px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #fff;
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(20, 50, 100, .12);
+    }
+
+    /* LEFT PANEL */
+
+    .login-left {
+        background: linear-gradient(145deg, #082d70, #0759bd, #0875df);
+        color: white;
+        padding: 35px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .login-left::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            right: -145px;
+            top: -125px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.055);
+        }
+
+        .login-left::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            left: -110px;
+            bottom: -120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.04);
+        }
+
+    .login-left-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 42px;
+        letter-spacing: -.8px;
+    }
+
+    .brand-highlight {
+        color: #a6d0ff;
+    }
+
+    .brand-icon {
+        font-size: 29px;
+    }
+
+    .login-left h1 {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .login-left-description {
+        color: #e0edff;
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 500px;
+        margin-bottom: 0;
+    }
+
+    .feature-list {
+        margin-top: 30px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+        font-size: 17px;
+        color: white;
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,.15);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 13px;
+        font-size: 22px;
+    }
+
+    .login-left-bottom {
+        margin-top: 18px;
+        padding-top: 17px;
+        border-top: 1px solid rgba(255,255,255,.2);
+        color: #dceaff;
+        font-size: 13px;
+    }
+
+    /* RIGHT PANEL */
+
+    .login-right {
+        padding: 35px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    /* PERSON ICON */
+
+    .login-icon {
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf2ff;
+        color: #493078;
+        border-radius: 25px;
+        font-size: 42px;
+        margin-bottom: 24px;
+    }
+
+    .login-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #10264d;
+        margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+        color: #8491a6;
+        font-size: 16px;
+        margin-bottom: 27px;
+    }
+
+    .login-label {
+        display: block;
+        color: #253653;
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 9px;
+    }
+
+    .login-input {
+        height: 56px;
+        border: 1px solid #dce4f0;
+        border-radius: 13px;
+        padding: 12px 18px;
+        font-size: 16px;
+        background: white;
+        transition: all .2s ease;
+    }
+
+        .login-input:focus {
+            border-color: #1769dc;
+            box-shadow: 0 0 0 4px rgba(23,105,220,.10);
+            outline: none;
+        }
+
+        .login-input::placeholder {
+            color: #a0aabb;
+        }
+
+    .password-box {
+        position: relative;
+    }
+
+        .password-box .login-input {
+            padding-right: 75px;
+        }
+
+    .toggle-password {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .toggle-password:hover {
+            color: #1769dc;
+        }
+
+    /* REMEMBER ME */
+
+    .remember-row {
+        display: flex;
+        align-items: center;
+        margin-top: 17px;
+        margin-bottom: 23px;
+    }
+
+        .remember-row .form-check-input {
+            width: 19px;
+            height: 19px;
+            cursor: pointer;
+        }
+
+            .remember-row .form-check-input:checked {
+                background-color: #1769dc;
+                border-color: #1769dc;
+            }
+
+        .remember-row .form-check-label {
+            color: #475569;
+            font-size: 15px;
+            margin-left: 7px;
+            cursor: pointer;
+        }
+
+    /* LOGIN BUTTON */
+
+    .login-button {
+        width: 100%;
+        height: 56px;
+        border: none;
+        border-radius: 13px;
+        background: linear-gradient(100deg, #1265df, #084cba);
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+        transition: .25s ease;
+    }
+
+        .login-button:hover {
+            background: linear-gradient(100deg, #084cba, #073b91);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+    /* VALIDATION */
+
+    .login-validation {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 6px;
+        display: block;
+    }
+
+    .validation-summary-errors ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+    }
+
+    .login-security {
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 17px;
+        text-align: center;
+    }
+
+    /* SHORT DESKTOP SCREEN */
+
+    @@media (max-height: 760px) and (min-width: 901px) {
+        .login-wrapper {
+            min-height: 0;
+            padding: 12px;
+        }
+
+        .login-container {
+            max-height: calc(100svh - 24px);
+        }
+
+        .login-left {
+            padding: 22px 38px;
+        }
+
+        .login-brand {
+            margin-bottom: 25px;
+            font-size: 27px;
+        }
+
+        .login-left h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .login-left-description {
+            font-size: 15px;
+        }
+
+        .feature-list {
+            margin-top: 18px;
+        }
+
+        .feature-item {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            font-size: 19px;
+        }
+
+        .login-left-bottom {
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .login-right {
+            padding: 20px 42px;
+        }
+
+        .login-icon {
+            width: 76px;
+            height: 76px;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .login-title {
+            font-size: 33px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .login-input {
+            height: 49px;
+        }
+
+        .remember-row {
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .login-button {
+            height: 50px;
+        }
+
+        .login-security {
+            margin-top: 11px;
+        }
+    }
+
+    /* TABLET AND MOBILE */
+
+    @@media (max-width: 900px) {
+        .login-wrapper {
+            height: auto;
+            min-height: 100vh;
+            overflow: visible;
+            padding: 20px;
+        }
+
+        .login-container {
+            height: auto;
+            max-height: none;
+            grid-template-columns: 1fr;
+            max-width: 600px;
+        }
+
+        .login-left {
+            padding: 35px;
+        }
+
+        .login-brand {
+            margin-bottom: 28px;
+        }
+
+        .login-left h1 {
+            font-size: 34px;
+        }
+
+        .feature-list {
+            margin-top: 22px;
+        }
+
+        .feature-item {
+            margin-bottom: 12px;
+        }
+
+        .login-right {
+            padding: 35px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .login-wrapper {
+            padding: 12px;
+        }
+
+        .login-left {
+            padding: 27px 22px;
+        }
+
+        .login-brand {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-size: 30px;
+        }
+
+        .login-left-description {
+            font-size: 14px;
+        }
+
+        .feature-item {
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+        }
+
+        .login-right {
+            padding: 30px 22px;
+        }
+
+        .login-icon {
+            width: 76px;
+            height: 76px;
+            font-size: 34px;
+        }
+
+        .login-title {
+            font-size: 30px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+
+    <div class="login-container">
+
+        <!-- LEFT ADMIN PANEL -->
+
+        <div class="login-left">
+
+            <div class="login-left-content">
+
+                <div class="login-brand">
+                    <span class="brand-icon">
+                        🎓
+                    </span>
+
+                    <span>
+                        MyFirstProject
+                    </span>
+                </div>
+
+                <h1>Admin Panel</h1>
+
+                <p class="login-left-description">
+                    Manage your educational institute with a smart,
+                    simple and powerful management system.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🎓</div>
+                        <span>Manage Students</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📚</div>
+                        <span>Manage Courses</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <span>Attendance & Reports</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔐</div>
+                        <span>Secure Admin Access</span>
+                    </div>
+
+                </div>
+
+                <div class="login-left-bottom">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    Smart Institute Management System
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <div class="login-right">
+
+            <div class="login-icon">
+                <svg viewBox="0 0 64 64"
+                     width="58"
+                     height="58"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <path fill="currentColor" d="
+                    M32 8
+                    C23 8 19 14 19 23
+                    L19 28
+                    C16 27 15 31 17 34
+                    C18 36 19 37 21 37
+                    C22 44 26 49 32 49
+                    C38 49 42 44 43 37
+                    C45 37 46 36 47 34
+                    C49 31 48 27 45 28
+                    L45 23
+                    C45 14 41 8 32 8 Z" />
+
+                    <path fill="currentColor" d="
+                    M32 49
+                    C20 49 12 54 8 61
+                    L56 61
+                    C52 54 44 49 32 49 Z" />
+
+                </svg>
+            </div>
+
+            <h2 class="login-title">
+                Welcome Back!
+            </h2>
+
+            <p class="login-subtitle">
+                Sign in to access your admin dashboard.
+            </p>
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="returnUrl"
+                       value="@returnUrl" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="login-validation mb-3">
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="login-label">
+                        Email Address
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control login-input"
+                           placeholder="Enter your email"
+                           autocomplete="username" />
+
+                    <span asp-validation-for="Email"
+                          class="login-validation">
+                    </span>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="mb-2">
+
+                    <label asp-for="Password"
+                           class="login-label">
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input asp-for="Password"
+                               class="form-control login-input"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" />
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="Password"
+                          class="login-validation">
+                    </span>
+
+                </div>
+
+                <!-- REMEMBER ME -->
+
+                <div class="remember-row">
+
+                    <div class="form-check">
+
+                        <input asp-for="RememberMe"
+                               class="form-check-input" />
+
+                        <label asp-for="RememberMe"
+                               class="form-check-label">
+                            Remember me
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit"
+                        class="btn login-button">
+
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Login to Dashboard
+
+                </button>
+
+            </form>
+
+            <div class="login-security">
+                <i class="bi bi-shield-lock-fill me-1"></i>
+                Authorized administrators only.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const toggleButton = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("Password");
+
+        if (
+            toggleButton instanceof HTMLButtonElement &&
+            passwordInput instanceof HTMLInputElement
+        ) {
+
+            toggleButton.addEventListener("click", function () {
+
+                const isPassword = passwordInput.type === "password";
+
+                passwordInput.type = isPassword ? "text" : "password";
+
+                toggleButton.textContent = isPassword ? "Hide" : "Show";
+
+                toggleButton.setAttribute(
+                    "aria-label",
+                    isPassword ? "Hide password" : "Show password"
+                );
+
+                toggleButton.setAttribute(
+                    "aria-pressed",
+                    String(isPassword)
+                );
+
+            });
+
+        }
+
+    });
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

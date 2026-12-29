@@ -1,0 +1,30 @@
+﻿@model MyFirstProject.Models.Student
+
+<h1>Edit Student</h1>
+
+<form asp-controller="Student"
+      asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <label>Name:</label>
+    <input asp-for="Name" type="text" required />
+
+    <br /><br />
+
+    <label>Age:</label>
+    <input asp-for="Age" type="number" min="1" required />
+
+    <br /><br />
+
+    <label>Course:</label>
+    <input asp-for="Course" type="text" required />
+
+    <br /><br />
+
+    <button type="submit">Update Student</button>
+
+    <a asp-controller="Student" asp-action="Index">Cancel</a>
+</form>

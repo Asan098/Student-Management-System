@@ -1,0 +1,201 @@
+﻿@model MyFirstProject.Models.Course
+
+@{
+    ViewData["Title"] = "Add New Course";
+}
+
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="d-flex align-items-center justify-content-center
+                    rounded-4 text-white shadow-sm"
+                     style="width: 58px; height: 58px;
+                    flex-shrink: 0;
+                    background: linear-gradient(135deg, #2563eb, #4f46e5);">
+                    <i class="bi bi-journal-plus fs-2"></i>
+                </div>
+
+                <div>
+                    <h1 class="h2 fw-bold mb-1"
+                        style="color: #1e293b;">
+                        Add New Course
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        Create and manage your course information.
+                    </p>
+                </div>
+            </div>
+
+            <!-- COURSE FORM CARD -->
+            <div class="card border-0 rounded-4 overflow-hidden shadow-sm"
+                 style="border: 1px solid #e8edf5 !important;">
+
+                <!-- CARD HEADER -->
+                <div class="card-header border-0 p-4 text-white"
+                     style="background: linear-gradient(120deg, #2563eb, #4f46e5);">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="d-flex align-items-center justify-content-center
+                            rounded-3 bg-white bg-opacity-25"
+                             style="width: 46px; height: 46px; flex-shrink: 0;">
+                            <i class="bi bi-book-half fs-3"></i>
+                        </div>
+
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">
+                                Course Information
+                            </h2>
+                            <p class="mb-0 small text-white-50">
+                                Enter the details required to create a course.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <form asp-controller="Course"
+                          asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- VALIDATION SUMMARY -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger rounded-3 mb-4"
+                             role="alert"></div>
+
+                        <!-- COURSE NAME -->
+                        <div class="mb-4">
+                            <label asp-for="CourseName"
+                                   class="form-label fw-semibold">
+                                Course Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light
+                                    text-secondary"
+                                      style="border-radius: 10px 0 0 10px;">
+                                    <i class="bi bi-book"></i>
+                                </span>
+
+                                <input asp-for="CourseName"
+                                       class="form-control form-control-lg"
+                                       placeholder="Example: ASP.NET Core"
+                                       maxlength="100"
+                                       autocomplete="off"
+                                       style="border-radius: 0 10px 10px 0;" />
+                            </div>
+
+                            <span asp-validation-for="CourseName"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Enter a clear and descriptive course name.
+                            </div>
+                        </div>
+
+                        <!-- COURSE DURATION -->
+                        <div class="mb-4">
+                            <label asp-for="Duration"
+                                   class="form-label fw-semibold">
+                                Course Duration
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light
+                                    text-secondary"
+                                      style="border-radius: 10px 0 0 10px;">
+                                    <i class="bi bi-clock-history"></i>
+                                </span>
+
+                                <input asp-for="Duration"
+                                       class="form-control form-control-lg"
+                                       placeholder="Example: 3 Months"
+                                       maxlength="50"
+                                       style="border-radius: 0 10px 10px 0;" />
+                            </div>
+
+                            <span asp-validation-for="Duration"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Example: 3 Months, 6 Months or 1 Year.
+                            </div>
+                        </div>
+
+                        <!-- COURSE FEES -->
+                        <div class="mb-4">
+                            <label asp-for="Fees"
+                                   class="form-label fw-semibold">
+                                Course Fees
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light
+                                    text-secondary fw-semibold"
+                                      style="border-radius: 10px 0 0 10px;">
+                                    ₹
+                                </span>
+
+                                <input asp-for="Fees"
+                                       type="number"
+                                       class="form-control form-control-lg"
+                                       min="0"
+                                       max="10000000"
+                                       step="0.01"
+                                       placeholder="Example: 5000.00"
+                                       style="border-radius: 0 10px 10px 0;" />
+                            </div>
+
+                            <span asp-validation-for="Fees"
+                                  class="text-danger small"></span>
+
+                            <div class="form-text">
+                                Enter the course fee in Indian Rupees.
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <hr class="my-4" />
+
+                        <div class="d-flex flex-wrap justify-content-between
+                            align-items-center gap-3">
+
+                            <a asp-controller="Course"
+                               asp-action="Index"
+                               class="btn btn-light border rounded-3 px-4 py-2">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary rounded-3 px-4 py-2 shadow-sm">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Save Course
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- INFORMATION NOTE -->
+            <div class="d-flex align-items-start gap-2
+                text-secondary small mt-3 px-1">
+                <i class="bi bi-info-circle mt-1"></i>
+                <span>
+                    Please review the course name, duration and fee before saving.
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>

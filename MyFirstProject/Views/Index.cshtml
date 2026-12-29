@@ -1,0 +1,45 @@
+﻿@model List<MyFirstProject.Models.Student>
+
+<h1>Student Registration</h1>
+
+<form method="post">
+
+    <label>Name:</label>
+    <input type="text" name="Name" />
+
+    <br /><br />
+
+    <label>Age:</label>
+    <input type="number" name="Age" />
+
+    <br /><br />
+
+    <label>Course:</label>
+    <input type="text" name="Course" />
+
+    <br /><br />
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<hr />
+
+<h2>Student List</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Course</th>
+    </tr>
+
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.Name</td>
+            <td>@student.Age</td>
+            <td>@student.Course</td>
+        </tr>
+    }
+</table>

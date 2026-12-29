@@ -1,0 +1,79 @@
+﻿@model MyFirstProject.Models.Attendance
+
+@{
+    ViewData["Title"] = "Delete Attendance";
+}
+
+<div class="container py-4">
+
+    <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 650px;">
+
+        <div class="card-header bg-danger text-white rounded-top-4 p-4">
+            <h4 class="mb-1">
+                <i class="bi bi-trash me-2"></i>
+                Delete Attendance
+            </h4>
+            <p class="mb-0 small">Confirm before deleting this record.</p>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning rounded-3">
+                Are you sure you want to delete this attendance record?
+                This action cannot be undone.
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted small">Student Name</label>
+                <h5>@Model.Student?.Name</h5>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-6">
+                    <label class="text-muted small">Attendance Date</label>
+                    <div class="fw-semibold">
+                        @Model.AttendanceDate.ToString("dd MMM yyyy")
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <label class="text-muted small">Status</label>
+                    <div>
+                        @Model.Status
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="mb-4">
+                <label class="text-muted small">Remarks</label>
+                <div>@(string.IsNullOrWhiteSpace(Model.Remarks) ? "-" : Model.Remarks)</div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-danger rounded-3 px-4">
+                        <i class="bi bi-trash me-1"></i>
+                        Confirm Delete
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary rounded-3 px-4">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

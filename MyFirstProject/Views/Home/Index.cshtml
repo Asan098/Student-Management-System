@@ -1,0 +1,558 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var isAdmin = User.Identity?.IsAuthenticated == true
+                  && User.IsInRole("Admin");
+}
+
+<style>
+    .home-page {
+        width: 100%;
+        max-width: 1400px;
+        box-sizing: border-box;
+        margin: 0 auto;
+        padding: 10px 12px 35px;
+    }
+
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+        padding: 65px 50px;
+        border-radius: 28px;
+        background: linear-gradient(125deg, #172554 0%, #1d4ed8 58%, #4f46e5 100%);
+        color: #fff;
+        box-shadow: 0 18px 45px rgba(37, 99, 235, 0.18);
+    }
+
+        .hero-section::before,
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-section::before {
+            width: 340px;
+            height: 340px;
+            right: -100px;
+            top: -140px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-section::after {
+            width: 240px;
+            height: 240px;
+            right: 130px;
+            bottom: -170px;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.12);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+    }
+
+    .hero-title {
+        max-width: 750px;
+        margin: 23px 0 18px;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        max-width: 650px;
+        color: #dbeafe;
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 19px;
+        border-radius: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+    .hero-btn-light {
+        background: #fff;
+        color: #1d4ed8;
+    }
+
+        .hero-btn-light:hover {
+            color: #1e40af;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+    .hero-btn-outline {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+        .hero-btn-outline:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 245px;
+    }
+
+    .hero-icon-box {
+        width: 215px;
+        height: 215px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 42px;
+        background: rgba(255, 255, 255, 0.11);
+        box-shadow: inset 0 0 35px rgba(255, 255, 255, 0.05);
+        transform: rotate(-5deg);
+    }
+
+        .hero-icon-box i {
+            font-size: 105px;
+            color: #fff;
+            transform: rotate(5deg);
+        }
+
+    .section-heading {
+        color: #172554;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .section-description {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .feature-card {
+        height: 100%;
+        padding: 27px;
+        border: 1px solid #e8edf5;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 5px 22px rgba(15, 23, 42, 0.035);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(15, 23, 42, 0.08);
+        }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 21px;
+        border-radius: 16px;
+        font-size: 25px;
+    }
+
+    .feature-blue {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .feature-green {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .feature-purple {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .feature-orange {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+    .feature-title {
+        color: #172554;
+        font-size: 19px;
+        font-weight: 750;
+    }
+
+    .feature-text {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .feature-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 8px;
+        color: #2563eb;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .feature-link:hover {
+            color: #1e40af;
+        }
+
+    .bottom-banner {
+        padding: 30px;
+        border: 1px solid #dbeafe;
+        border-radius: 22px;
+        background: linear-gradient(110deg, #eff6ff, #f5f3ff);
+    }
+
+    @@media (max-width: 767.98px) {
+        .hero-section {
+            padding: 35px 24px;
+            border-radius: 21px;
+        }
+
+        .hero-title {
+            letter-spacing: -0.8px;
+        }
+
+        .hero-visual {
+            min-height: 180px;
+            margin-top: 20px;
+        }
+
+        .hero-icon-box {
+            width: 155px;
+            height: 155px;
+            border-radius: 30px;
+        }
+
+            .hero-icon-box i {
+                font-size: 75px;
+            }
+
+        .feature-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section mb-5">
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-8">
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        STUDENT MANAGEMENT SYSTEM
+                    </span>
+
+                    <h1 class="hero-title">
+                        Manage Students.<br />
+                        Organize Courses.<br />
+                        Simplify Your Work.
+                    </h1>
+
+                    <p class="hero-description mb-4">
+                        Welcome to MyFirstProject, your student management
+                        platform. Manage student records, organize courses,
+                        track course fees and download professional reports
+                        from one place.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        @if (isAdmin)
+                        {
+                            <a asp-controller="Student"
+                               asp-action="Dashboard"
+                               class="hero-btn hero-btn-light">
+                                <i class="bi bi-grid-1x2-fill"></i>
+                                Open Dashboard
+                            </a>
+
+                            <a asp-controller="Student"
+                               asp-action="Index"
+                               class="hero-btn hero-btn-outline">
+                                <i class="bi bi-people-fill"></i>
+                                Manage Students
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="hero-btn hero-btn-light">
+                                <i class="bi bi-person-lock"></i>
+                                Admin Login
+                            </a>
+
+                            <a href="#features"
+                               class="hero-btn hero-btn-outline">
+                                <i class="bi bi-arrow-down-circle"></i>
+                                Explore Features
+                            </a>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="hero-visual">
+                    <div class="hero-icon-box">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="mb-5">
+
+        <div class="text-center mb-4">
+            <div class="text-primary fw-bold small mb-2">
+                ALL IN ONE PLACE
+            </div>
+
+            <h2 class="section-heading">
+                Everything You Need
+            </h2>
+
+            <p class="section-description mx-auto"
+               style="max-width: 650px;">
+                Simple tools to organize student information, manage
+                courses and keep your records up to date.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- STUDENT MANAGEMENT -->
+            <div class="col-sm-6 col-xl-3">
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h3 class="feature-title">Student Management</h3>
+
+                    <p class="feature-text">
+                        Register students, upload photos, search records
+                        and update student information.
+                    </p>
+
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Student"
+                           asp-action="Index"
+                           class="feature-link">
+                            Manage Students
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="feature-link">
+                            Admin Login
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+
+            <!-- COURSE MANAGEMENT -->
+            <div class="col-sm-6 col-xl-3">
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-green">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+
+                    <h3 class="feature-title">Course Management</h3>
+
+                    <p class="feature-text">
+                        Organize courses, update duration and fees,
+                        and manage course information.
+                    </p>
+
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Course"
+                           asp-action="Index"
+                           class="feature-link">
+                            Manage Courses
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="feature-link">
+                            Admin Login
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="col-sm-6 col-xl-3">
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-purple">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                    </div>
+
+                    <h3 class="feature-title">Smart Dashboard</h3>
+
+                    <p class="feature-text">
+                        View student counts, available courses,
+                        average age and course fee summaries.
+                    </p>
+
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Student"
+                           asp-action="Dashboard"
+                           class="feature-link">
+                            Open Dashboard
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="feature-link">
+                            Admin Login
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div class="col-sm-6 col-xl-3">
+                <div class="feature-card">
+
+                    <div class="feature-icon feature-orange">
+                        <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                    </div>
+
+                    <h3 class="feature-title">Export Reports</h3>
+
+                    <p class="feature-text">
+                        Download student and course reports in Excel
+                        and PDF formats for convenient record keeping.
+                    </p>
+
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Student"
+                           asp-action="Index"
+                           class="feature-link">
+                            View Reports
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="feature-link">
+                            Admin Login
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BOTTOM CALL TO ACTION -->
+    <section class="bottom-banner">
+        <div class="row align-items-center g-3">
+
+            <div class="col-lg-8">
+                <h3 class="section-heading mb-2">
+                    Your records, organized in one place.
+                </h3>
+
+                <p class="section-description mb-0">
+                    Keep student information and course details
+                    organized with a simple management workflow.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                @if (isAdmin)
+                {
+                    <a asp-controller="Student"
+                       asp-action="Dashboard"
+                       class="btn btn-primary px-4 py-3 rounded-3 fw-semibold">
+                        Go to Dashboard
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-primary px-4 py-3 rounded-3 fw-semibold">
+                        Admin Login
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                }
+
+            </div>
+
+        </div>
+    </section>
+
+</div>

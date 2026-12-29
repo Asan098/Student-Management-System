@@ -1,0 +1,723 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MyFirstProject</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            color: #1e293b;
+            background: #f8fafc;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            width: 100%;
+        }
+
+        .app-navbar {
+            min-height: 76px;
+            padding: 10px 0;
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, .05);
+        }
+
+            .app-navbar > .container-fluid {
+                display: flex;
+                align-items: center;
+                flex-wrap: nowrap;
+                gap: 0;
+            }
+
+            .app-navbar .navbar-brand {
+                flex: 0 0 auto;
+                margin: 0 32px 0 0;
+                padding: 0;
+                color: #2563eb;
+                font-size: 1.55rem;
+                font-weight: 800;
+                letter-spacing: -.5px;
+                white-space: nowrap;
+            }
+
+                .app-navbar .navbar-brand i {
+                    margin-right: 7px;
+                }
+
+            .app-navbar .navbar-collapse {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .app-navbar .navbar-nav {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                margin: 0;
+            }
+
+            .app-navbar .nav-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 10px 11px;
+                border-radius: 9px;
+                color: #334155;
+                font-weight: 600;
+                white-space: nowrap;
+                transition: background .2s, color .2s;
+            }
+
+                .app-navbar .nav-link:hover,
+                .app-navbar .nav-link:focus {
+                    color: #2563eb;
+                    background: #eff6ff;
+                }
+
+            .app-navbar .main-nav .nav-link.active {
+                color: #2563eb;
+                background: #dbeafe;
+                font-weight: 700;
+                border-radius: 9px;
+            }
+
+                .app-navbar .main-nav .nav-link.active i {
+                    color: #2563eb;
+                }
+
+            .app-navbar .dropdown-menu {
+                padding: 8px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, .12);
+            }
+
+            .app-navbar .dropdown-item {
+                padding: 10px 12px;
+                border-radius: 8px;
+            }
+
+                .app-navbar .dropdown-item:hover {
+                    color: #2563eb;
+                    background: #eff6ff;
+                }
+
+            .app-navbar .account-nav {
+                margin-left: auto !important;
+                padding-left: 12px;
+            }
+
+            .app-navbar .navbar-toggler {
+                border: 1px solid #cbd5e1;
+                border-radius: 9px;
+                padding: 7px 10px;
+                box-shadow: none;
+            }
+
+                .app-navbar .navbar-toggler:focus {
+                    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+                }
+
+        .app-main {
+            flex: 1;
+            width: 100%;
+            padding: 20px 0 35px;
+        }
+
+        .app-footer {
+            padding: 16px 0;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            background: #fff;
+            text-align: center;
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+        }
+
+        @@media (max-width: 1199.98px) and (min-width: 992px) {
+            .app-navbar .navbar-brand {
+                margin-right: 18px;
+                font-size: 1.35rem;
+            }
+
+            .app-navbar .nav-link {
+                gap: 5px;
+                padding: 9px 7px;
+                font-size: .94rem;
+            }
+        }
+
+        @@media (max-width: 991.98px) {
+            .app-navbar {
+                min-height: 62px;
+                padding: 7px 0;
+            }
+
+                .app-navbar > .container-fluid {
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                }
+
+                .app-navbar .navbar-brand {
+                    margin-right: 0;
+                    font-size: 1.2rem;
+                }
+
+                .app-navbar .navbar-toggler {
+                    margin-left: auto;
+                }
+
+                .app-navbar .navbar-collapse {
+                    flex: 0 0 100%;
+                    width: 100%;
+                    margin-top: 12px;
+                    padding: 12px;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 14px;
+                    background: #fff;
+                    box-shadow: 0 14px 30px rgba(15, 23, 42, .12);
+                }
+
+                .app-navbar .navbar-nav {
+                    align-items: stretch;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .app-navbar .nav-item {
+                    width: 100%;
+                }
+
+                .app-navbar .nav-link {
+                    justify-content: flex-start;
+                    width: 100%;
+                    padding: 12px;
+                    white-space: normal;
+                }
+
+                .app-navbar .account-nav {
+                    margin-left: 0 !important;
+                    padding-left: 0;
+                    padding-top: 5px;
+                    border-top: 1px solid #e2e8f0;
+                    margin-top: 5px !important;
+                }
+
+                .app-navbar .dropdown-menu {
+                    position: static !important;
+                    width: 100%;
+                    margin: 4px 0;
+                    border: 0;
+                    background: #f8fafc;
+                    box-shadow: none;
+                    transform: none !important;
+                }
+
+            .mobile-menu-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 1090;
+                background: rgba(15, 23, 42, .3);
+            }
+
+            .app-main {
+                padding-top: 14px;
+                padding-bottom: 25px;
+            }
+        }
+
+        @@media (max-width: 575.98px) {
+            .app-navbar .navbar-brand {
+                font-size: 1.08rem;
+            }
+
+            .app-main > .container,
+            .app-main > .container-fluid {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .app-footer {
+                font-size: .85rem;
+            }
+        }
+
+        /* DESKTOP NAVBAR OVERFLOW FIX */
+
+        @@media (min-width: 992px) and (max-width: 1700px) {
+            .app-navbar .navbar-brand {
+                margin-right: 12px;
+                font-size: 1.40rem;
+            }
+
+            .app-navbar .navbar-nav {
+                gap: 1px;
+            }
+
+            .app-navbar .main-nav {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .app-navbar .nav-link {
+                gap: 5px;
+                padding: 9px 6px;
+                font-size: .95rem;
+            }
+
+            .app-navbar .account-nav {
+                flex: 0 1 auto;
+                margin-left: auto !important;
+                padding-left: 3px;
+            }
+
+                .app-navbar .account-nav .nav-item:first-child .nav-link {
+                    display: block;
+                    max-width: 190px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+        }
+    </style>
+</head>
+
+<body>
+
+    @{
+        var currentController =
+            ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+
+        var currentAction =
+            ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+        var isLoginPage =
+            currentController == "Account" &&
+            currentAction == "Login";
+    }
+
+    @* NAVBAR - HIDE ONLY ON LOGIN PAGE *@
+
+    @if (!isLoginPage)
+    {
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light app-navbar"
+                 aria-label="Main navigation">
+
+                <div class="container-fluid px-3 px-xl-4">
+
+                    <a class="navbar-brand"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        <i class="bi bi-mortarboard-fill"></i>MyFirstProject
+                    </a>
+
+                    <button class="navbar-toggler"
+                            type="button"
+                            id="mobileMenuButton"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+
+                        <ul class="navbar-nav main-nav">
+
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" ? "active" : "")"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    <i class="bi bi-house-door"></i> Home
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Student" && currentAction == "Dashboard" ? "active" : "")"
+                                   asp-controller="Student"
+                                   asp-action="Dashboard">
+                                    <i class="bi bi-grid-1x2 me-1"></i>
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            @if (User.Identity?.IsAuthenticated == true &&
+                                 User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentController == "Attendance" ? "active" : "")"
+                                       asp-controller="Attendance"
+                                       asp-action="Index">
+                                        <i class="bi bi-calendar-check"></i>
+                                        Attendance
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Student" && currentAction != "Dashboard" ? "active" : "")"
+                                   asp-controller="Student"
+                                   asp-action="Index">
+                                    <i class="bi bi-people"></i> Students
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Course" ? "active" : "")"
+                                   asp-controller="Course"
+                                   asp-action="Index">
+                                    <i class="bi bi-book"></i> Courses
+                                </a>
+                            </li>
+
+                            @* FEE MANAGEMENT *@
+
+                            @if (User.Identity?.IsAuthenticated == true &&
+                                 User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentController == "Fee" ? "active" : "")"
+                                       asp-controller="Fee"
+                                       asp-action="Index">
+                                        <i class="bi bi-wallet2"></i>
+                                        Fee Management
+                                    </a>
+                                </li>
+                            }
+
+                            @* ADMIN DROPDOWN *@
+
+                            @if (User.Identity?.IsAuthenticated == true &&
+                                 User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+
+                                    <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       id="adminDropdown"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
+                                        <i class="bi bi-shield-lock"></i> Admin
+                                    </a>
+
+                                    <ul class="dropdown-menu"
+                                        aria-labelledby="adminDropdown">
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="Student"
+                                               asp-action="Index">
+                                                <i class="bi bi-person-plus me-2"></i>
+                                                Add Student
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="Course"
+                                               asp-action="Create">
+                                                <i class="bi bi-plus-circle me-2"></i>
+                                                Add Course
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                            }
+
+                        </ul>
+
+                        @* ACCOUNT MENU *@
+
+                        <ul class="navbar-nav account-nav">
+
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <li class="nav-item">
+                                    <span class="nav-link">
+                                        <i class="bi bi-person-circle"></i>
+                                        @User.Identity.Name
+                                    </span>
+                                </li>
+
+                                <li class="nav-item">
+                                    <form asp-controller="Account"
+                                          asp-action="Logout"
+                                          method="post"
+                                          class="d-inline">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="nav-link bg-transparent">
+                                            <i class="bi bi-box-arrow-right"></i>
+                                            Logout
+                                        </button>
+
+                                    </form>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Account"
+                                       asp-action="Login">
+                                        <i class="bi bi-box-arrow-in-right"></i>
+                                        Login
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="mobile-menu-overlay"
+             id="mobileMenuOverlay"
+             aria-hidden="true">
+        </div>
+    }
+
+    @* MAIN CONTENT - ALWAYS VISIBLE *@
+
+    <main role="main" class="app-main">
+        @RenderBody()
+    </main>
+
+    @* FOOTER - HIDE ONLY ON LOGIN PAGE *@
+
+    @if (!isLoginPage)
+    {
+        <footer class="app-footer">
+            <div class="container">
+                &copy; @DateTime.Now.Year - MyFirstProject
+            </div>
+        </footer>
+    }
+
+    @* JAVASCRIPT *@
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @* MOBILE NAVBAR SCRIPT *@
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menu = document.getElementById("mainNavbar");
+            const menuButton = document.getElementById("mobileMenuButton");
+            const overlay = document.getElementById("mobileMenuOverlay");
+
+            if (
+                !(menu instanceof HTMLElement) ||
+                !(menuButton instanceof HTMLButtonElement) ||
+                !(overlay instanceof HTMLElement)
+            ) {
+                return;
+            }
+
+            function isMobile() {
+                return window.matchMedia("(max-width: 991.98px)").matches;
+            }
+
+            function closeMenu() {
+
+                if (
+                    menu instanceof HTMLElement &&
+                    menuButton instanceof HTMLButtonElement &&
+                    isMobile() &&
+                    menu.classList.contains("show")
+                ) {
+                    menuButton.click();
+                }
+
+            }
+
+            menu.addEventListener("shown.bs.collapse", function () {
+
+                if (isMobile()) {
+                    overlay.classList.add("show");
+                    overlay.setAttribute("aria-hidden", "false");
+                    menuButton.setAttribute("aria-expanded", "true");
+                }
+
+            });
+
+            menu.addEventListener("hidden.bs.collapse", function () {
+
+                overlay.classList.remove("show");
+                overlay.setAttribute("aria-hidden", "true");
+                menuButton.setAttribute("aria-expanded", "false");
+
+            });
+
+            overlay.addEventListener("click", closeMenu);
+
+            menu.addEventListener("click", function (event) {
+
+                const target = event.target;
+
+                if (!(target instanceof Element)) {
+                    return;
+                }
+
+                const link = target.closest("a");
+
+                if (
+                    link &&
+                    isMobile() &&
+                    !link.classList.contains("dropdown-toggle")
+                ) {
+                    closeMenu();
+                }
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+
+            });
+
+            window.addEventListener("resize", function () {
+
+                if (!isMobile()) {
+                    overlay.classList.remove("show");
+                    overlay.setAttribute("aria-hidden", "true");
+                }
+
+            });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @* SEARCH PAGE SCROLL RESTORATION *@
+
+    <script>
+        (function () {
+
+            const scrollKey = "searchPageScrollY";
+            const pathKey = "searchPagePath";
+            const timeKey = "searchPageTime";
+
+            // SAVE SCROLL POSITION ON SEARCH
+
+            document.addEventListener("submit", function (event) {
+
+                const form = event.target;
+
+                if (!(form instanceof HTMLFormElement)) {
+                    return;
+                }
+
+                const searchInput = form.querySelector(
+                    'input[type="search"], input[id*="search" i], input[name*="search" i], input[placeholder*="search" i]'
+                );
+
+                if (!searchInput) {
+                    return;
+                }
+
+                sessionStorage.setItem(
+                    scrollKey,
+                    String(window.scrollY)
+                );
+
+                sessionStorage.setItem(
+                    pathKey,
+                    window.location.pathname
+                );
+
+                sessionStorage.setItem(
+                    timeKey,
+                    String(Date.now())
+                );
+
+            }, true);
+
+            // RESTORE SCROLL POSITION
+
+            window.addEventListener("load", function () {
+
+                const savedPosition = sessionStorage.getItem(scrollKey);
+                const savedPath = sessionStorage.getItem(pathKey);
+
+                const savedTime = Number(
+                    sessionStorage.getItem(timeKey) || 0
+                );
+
+                if (
+                    savedPosition === null ||
+                    savedPath !== window.location.pathname ||
+                    Date.now() - savedTime > 10000
+                ) {
+
+                    sessionStorage.removeItem(scrollKey);
+                    sessionStorage.removeItem(pathKey);
+                    sessionStorage.removeItem(timeKey);
+
+                    return;
+                }
+
+                sessionStorage.removeItem(scrollKey);
+                sessionStorage.removeItem(pathKey);
+                sessionStorage.removeItem(timeKey);
+
+                requestAnimationFrame(function () {
+
+                    requestAnimationFrame(function () {
+
+                        window.scrollTo({
+                            top: Number(savedPosition),
+                            left: 0,
+                            behavior: "instant"
+                        });
+
+                    });
+
+                });
+
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
