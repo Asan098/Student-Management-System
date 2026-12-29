@@ -48,3 +48,7 @@ Email: mohmmadahsan9026@gmail.com
 GitHub: https://github.com/Asan098
 
 LinkedIn: https://www.linkedin.com/in/mohmmad-ahsan-41356a37a
+
+## Dashboard Screenshot
+
+![Student Management System Dashboard](MyFirstProject/wwwroot/images/my-project-dashboard.png)
